@@ -1,0 +1,98 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[top=23mm,bottom=23mm,left=27mm,right=27mm]{geometry}
+\usepackage{fontspec,xeCJK}
+\setmainfont{TeX Gyre Pagella}
+\setCJKmainfont[AutoFakeBold=2,AutoFakeSlant=0.16]{SimSun}
+\setCJKsansfont[AutoFakeBold=2]{Microsoft YaHei}
+\setCJKmonofont{SimSun}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={BCC16.22 的九阶矩阵反例}}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.21em}
+\linespread{1.18}
+\newcommand{\topic}[1]{\subsection*{\sffamily #1}}
+\renewcommand{\refname}{\sffamily 参考文献}
+
+\begin{document}
+\begin{center}
+{\Large\bfseries\sffamily BCC16.22 的九阶矩阵反例\par}
+\end{center}
+
+\noindent\textbf{摘要}\quad
+David Bedford 和 Roger Whitaker 在 1997 年提出一个关于对称分块矩阵零度的问题。取三个大小为 $3$ 的块，可以构造一个零度为 $4$ 的九阶矩阵，超过原命题给出的 $2$。本文给出显式矩阵和核向量，并证明九阶是反例的最小阶数。
+
+\topic{1\quad 原问题}
+
+设 $X=(B_{ij})_{i,j=1}^t$ 是一个由 $n\times n$ 矩阵组成的分块矩阵。各对角块为 $B_{ii}=nI_n$。当 $i\ne j$ 时，$B_{ij}$ 的主对角线元素均为 $1$，其余元素均为 $0,1,2$ 之一。每一行和每一列的元素和都是 $n$，且
+\[
+B_{ij}^{\mathsf T}=B_{ji},\qquad B_{ij}+B_{ji}=2J_n ,
+\]
+其中 $J_n$ 是全 $1$ 矩阵。第十六届英国组合数学会议的 BCC16.22 问题要求证明这些条件能推出 $\dim\ker X=t-1$ \cite{bcc16}。
+
+\topic{2\quad 九阶反例}
+
+取 $n=t=3$，写 $J=J_3$，并令
+\[
+C=\begin{pmatrix}0&1&-1\\-1&0&1\\1&-1&0\end{pmatrix},
+\qquad
+X=\begin{pmatrix}
+3I_3 & J+C & J-C\\
+J-C & 3I_3 & J+C\\
+J+C & J-C & 3I_3
+\end{pmatrix}.
+\]
+矩阵 $C$ 的对角线为 $0$，行和与列和均为 $0$，且 $C^{\mathsf T}=-C$。因此各非对角块满足原题列出的全部条件。
+
+用 $\otimes$ 表示 Kronecker 积，则
+\[
+X=3I_9+(J-I_3)\otimes J+C\otimes C .
+\]
+令 $e=(1,1,1)^{\mathsf T}$，$v=(1,-1,0)^{\mathsf T}$，$w=(-1,-1,2)^{\mathsf T}$。直接计算给出
+\[
+Je=3e,\quad Jv=Jw=0,\qquad Ce=0,\quad Cv=w,\quad Cw=-3v .
+\]
+将这些等式代入 Kronecker 积，可得四个核向量
+\[
+v\otimes e,\quad w\otimes e,\quad
+3v\otimes v-w\otimes w,\quad
+v\otimes w+w\otimes v .
+\]
+由于 $e,v,w$ 是 $\mathbb R^3$ 的一组基，其两两张量积组成 $\mathbb R^9$ 的一组基。从上述四个向量在这组基下的坐标可见，它们线性无关。因此 $\dim\ker X\ge 4>t-1=2$，从而否定原命题。
+
+\clearpage
+\topic{3\quad 精确零度与反例的最小阶数}
+
+在上面的四个核向量之外，下面五个向量也是 $X$ 的特征向量。
+\[
+\begin{array}{c|l}
+\text{特征值}&\text{特征向量}\\ \hline
+9&e\otimes e\\
+3&e\otimes v,\quad e\otimes w\\
+6&3v\otimes v+w\otimes w,\quad v\otimes w-w\otimes v
+\end{array}
+\]
+同样用 $Je,Jv,Jw,Ce,Cv,Cw$ 的上式逐项代入即可核对。这五个向量与四个核向量拼成一组基，所以 $X$ 的零度恰为 $4$。
+
+对任意满足原题条件的 $X$，把每个块坐标 $\mathbb R^n$ 直和分为常向量空间和坐标和为零的子空间。对角块 $nI_n$ 与非对角块 $B_{ij}$ 都保持这两个子空间，因为行和、列和都等于 $n$。在各块均为常向量的部分，$X$ 等价于 $nJ_t$，贡献恰好 $t-1$ 维零空间。额外的核只能出现在每个块的坐标和都为零的部分。
+
+若 $n\le 2$，主对角线条目为 $1$ 与行和为 $n$ 已迫使任何非对角块等于 $J_n$。在零和部分，$J_n$ 作用为 $0$，$X$ 等价于 $nI$。若 $t=1$，原矩阵本身为 $nI_n$。
+
+若 $t=2$，记 $D=B_{12}-J_n$。其对角线为 $0$，每个元素的绝对值至多 $1$，故每行和每列的绝对值之和至多 $n-1$。假设零和部分有非零核向量 $(a,b)$，并以 $M>0$ 表示其所有坐标绝对值的最大值。在零和部分，两组方程化为 $na+Db=0$ 和 $nb+D^{\mathsf T}a=0$。对任意达到 $M$ 的坐标，方程给出 $nM\le (n-1)M$，矛盾。
+
+因此反例必须满足 $n,t\ge 3$，总阶数至少为 $9$。上面的构造达到此下界。
+
+\topic{4\quad Lean 验证}
+
+配套的 \texttt{BCC1622.lean} 逐项核对矩阵条件，并证明九阶反例的零度恰为 $4$。形式化使用有理数。整数矩阵的秩由非零子式决定，因此扩张到实数域后零度相同。在配置了 Lean 4.21.0 与 Mathlib v4.21.0 的项目根目录运行以下命令。
+\par\smallskip
+\noindent\hspace{2em}{\small\ttfamily lake env lean -DwarningAsError=true BCC1622.lean}
+
+\begin{thebibliography}{9}
+\bibitem{bcc16}
+P. J. Cameron 编，\emph{Problems from the Sixteenth British Combinatorial Conference}，
+会议于 1997 年 7 月举行。期刊版 \emph{Discrete Mathematics} 197/198 (1999), 799--812，问题 335。
+\href{https://webspace.maths.qmul.ac.uk/p.j.cameron/bcc/allprobs.pdf#page=39}{会议问题录}及
+\href{https://doi.org/10.1016/S0012-365X(99)90151-6}{期刊版}。
+\end{thebibliography}
+\end{document}
